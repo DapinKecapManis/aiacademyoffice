@@ -32,7 +32,7 @@ export function StageRibbon() {
     <HudBlock
       id="ribbon"
       title={t("hud.ribbon")}
-      className="w-[560px] max-w-full"
+      className="w-full max-w-full md:w-[560px]"
       extra={<span className="truncate text-xs font-medium text-ink/70">{task.title}</span>}
     >
       <ol className="flex items-start px-3.5 pt-1 pb-3" data-testid="stage-ribbon" aria-label={t("hud.ribbon")}>

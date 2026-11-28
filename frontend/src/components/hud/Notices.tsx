@@ -38,7 +38,7 @@ function NoticeCard({ notice }: { notice: Notice }) {
   };
 
   return (
-    <div role="status" data-testid="notice" className={`${card} pointer-events-auto flex w-[320px] items-stretch overflow-hidden`}>
+    <div role="status" data-testid="notice" className={`${card} pointer-events-auto flex w-full items-stretch overflow-hidden md:w-[320px]`}>
       <span className="w-1 shrink-0" style={{ backgroundColor: tag.color }} />
       <button type="button" onClick={open} className="min-w-0 flex-1 px-3.5 py-2.5 text-left transition hover:bg-ink/3">
         <span className="block text-[11px] font-medium" style={{ color: tag.color }}>
@@ -62,7 +62,7 @@ export function Notices() {
   const notices = useNotifyStore((s) => s.notices);
   if (!notices.length) return null;
   return (
-    <div className="flex flex-col items-end gap-2">
+    <div className="flex w-full flex-col items-stretch gap-2 md:items-end">
       {notices.map((n) => (
         <NoticeCard key={n.id} notice={n} />
       ))}

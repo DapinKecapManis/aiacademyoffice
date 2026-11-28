@@ -404,7 +404,7 @@ Cron or the FastAPI service. The custom domain must have DNS pointing to the act
 
 - The local Windows stack is single-user and has no authentication. Do not expose that backend to a network. The
   Vercel deployment is protected by Basic auth when `APP_PASSCODE` is set.
-- Desktop only. Interface in English; agents' results are in the language the task asks for.
+- Desktop first with a responsive Android layout. Interface in English; agents' results are in the language the task asks for.
 - The local executor uses an Ollama-compatible endpoint (Ollama itself or FreeLLMAPI's Ollama emulation); the Vercel
   document workflow uses an OpenAI-compatible endpoint. The data model already has a field for other providers.
 - `start.ps1`, `stop.ps1` and `backup.ps1` are for Windows; on macOS/Linux start the services by hand as in the quick

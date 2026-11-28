@@ -213,7 +213,7 @@ export function TaskCard({ taskId, located }: { taskId: number; located: Located
 
           <Section title={t("task.runs")} count={task.runs.length}>
             {task.runs.length ? (
-              <div className="overflow-hidden rounded-lg border border-line">
+              <div className="overflow-x-auto rounded-lg border border-line">
                 <table className="w-full text-xs">
                   <thead className="bg-paper/70 text-left text-ink/50">
                     <tr>

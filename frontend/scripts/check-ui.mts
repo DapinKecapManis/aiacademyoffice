@@ -3,6 +3,7 @@
  *   node --experimental-strip-types --no-warnings --import ./scripts/register-ts.mjs scripts/check-ui.mts
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import type { Element, Root, RootContent } from "hast";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
@@ -114,6 +115,20 @@ await check("the frame rate setting falls back to 30", () => {
   assert.equal(parseFps("15"), 15);
   assert.equal(parseFps("90"), 30);
   assert.equal(parseFps(null), 30);
+});
+
+await check("the HUD folds away and the panels fit an Android screen", () => {
+  const store = readFileSync(new URL("../src/store/useUiStore.ts", import.meta.url), "utf8");
+  const controls = readFileSync(new URL("../src/components/hud/Controls.tsx", import.meta.url), "utf8");
+  const hud = readFileSync(new URL("../src/components/hud/Hud.tsx", import.meta.url), "utf8");
+  const panel = readFileSync(new URL("../src/components/panels/ui.tsx", import.meta.url), "utf8");
+  const director = readFileSync(new URL("../src/components/panels/DirectorPanel.tsx", import.meta.url), "utf8");
+  assert.match(store, /HudBlock = "metrics" \| "floors"/);
+  assert.match(controls, /<HudBlock id="floors"/);
+  assert.match(hud, /md:flex-row/);
+  assert.match(hud, /md:flex-col/);
+  assert.match(panel, /md:w-\[var\(--panel-width\)\]/);
+  assert.match(director, /overflow-x-auto/);
 });
 
 console.log(`ok  ${checks} interface checks`);

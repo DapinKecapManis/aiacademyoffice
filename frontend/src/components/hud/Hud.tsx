@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { PANEL_WIDTH } from "@/components/panels/ui";
 import { useRightPanelOpen } from "@/components/panels/RightPanel";
 import { useT } from "@/lib/i18n";
@@ -40,27 +41,35 @@ function DirectorButton() {
 
 /**
  * Overlay frame: a top row (brand, metrics and floors | search | director) and a bottom row
- * (stage ribbon | list). Both rows stop short of the right panel while it is open, so nothing overlaps.
+ * (stage ribbon | list). On desktop both rows stop short of the right panel while it is open;
+ * on Android they stack and the panel covers them until it is closed.
  */
 export function Hud() {
+  const t = useT();
   const panelOpen = useRightPanelOpen();
-  const inset = { left: GAP, right: GAP + (panelOpen ? PANEL_WIDTH + GAP : 0) };
+  const insets = {
+    "--hud-left": `${GAP}px`,
+    "--hud-right": `${GAP + (panelOpen ? PANEL_WIDTH + GAP : 0)}px`,
+  } as CSSProperties;
 
   return (
     <>
-      <div className="pointer-events-none absolute top-4 flex items-start gap-4" style={inset}>
-        <div className="flex w-[300px] shrink-0 flex-col gap-3">
-          <div className="select-none">
-            <h1 className="text-lg font-semibold tracking-tight text-ink">AI Office</h1>
+      <div
+        className="pointer-events-none absolute top-3 left-3 right-3 flex flex-col gap-2 md:top-4 md:left-[var(--hud-left)] md:right-[var(--hud-right)] md:flex-row md:items-start md:gap-4"
+        style={insets}
+      >
+        <div className="flex w-full min-w-0 flex-col gap-2 md:w-[300px] md:shrink-0 md:gap-3">
+          <div className="select-none px-1">
+            <h1 className="text-lg font-semibold tracking-tight text-ink">{t("hud.brand")}</h1>
           </div>
           <Metrics />
           <FloorControls />
         </div>
-        <div className="flex min-w-0 flex-1 justify-center">
+        <div className="flex w-full min-w-0 justify-center md:flex-1">
           <Search />
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-3">
-          <div className="flex items-center gap-2">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-2 md:w-auto md:shrink-0 md:flex-col md:items-end md:gap-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 md:flex-nowrap">
             <PreviewBadge />
             <ApiStatus />
             <ModelStatus />
@@ -70,11 +79,14 @@ export function Hud() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-4 flex items-end justify-between gap-4" style={inset}>
-        <div className="min-w-0 flex-1">
+      <div
+        className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-col gap-2 md:bottom-4 md:left-[var(--hud-left)] md:right-[var(--hud-right)] md:flex-row md:items-end md:justify-between md:gap-4"
+        style={insets}
+      >
+        <div className="w-full min-w-0 md:flex-1">
           <StageRibbon />
         </div>
-        <div className="shrink-0">
+        <div className="w-full shrink-0 md:w-auto">
           <ListDock />
         </div>
       </div>

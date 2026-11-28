@@ -92,7 +92,7 @@ Floors: the reception and the director-office floor can't be deleted (409).
 - Clickable: agent (whole workstation), free desk, director office, parking spot. `buildScene` returns `picks` (invisible boxes); `parts/Picking` is one instanced hit mesh, `parts/Highlight` draws hover/selection frames. Clicks after a drag (>4 px) are ignored; a click on nothing clears the selection.
 - The scene only reads selection from `useUiStore`. `focusOn()` (HUD list, search, director table) also switches to the object's floor and asks `CameraRig` to glide there (same angle, closer zoom).
 - Right panel: agent (tasks grouped: current, queue, review, finished; new task form; edit; archive with confirm), task card (actions by status, mirroring `rules.py`), hire on a free desk, parking spot. Director panel: team table, review queue, profile, floors (delete only empty office floors without the director office — UI rule).
-- HUD rows stop short of the right panel (`useRightPanelOpen`); desktop only, no mobile layout.
+- HUD rows stop short of the right panel (`useRightPanelOpen`) on desktop; on Android they stack, the floor controls fold into `HudBlock id="floors"`, panels become full-screen sheets and wide tables scroll horizontally.
 - Dev-only `window.__aiOffice.screenOf(key)` gives page coordinates of a pick, so browser tests click real objects.
 
 ## Executor and agent lifecycle (stage 5)

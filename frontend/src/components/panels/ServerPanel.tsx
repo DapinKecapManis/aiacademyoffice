@@ -165,7 +165,7 @@ export function ServerPanel() {
               <Stat label={t("server.allTime")} value={`${formatNumber(room.totals.total_in)} / ${formatNumber(room.totals.total_out)}`} />
             </div>
             {room.tokens.length ? (
-              <div className="overflow-hidden rounded-lg border border-line">
+              <div className="overflow-x-auto rounded-lg border border-line">
                 <table className="w-full text-xs">
                   <thead className="bg-paper/70 text-left text-ink/50">
                     <tr>

@@ -4,7 +4,7 @@ import { type Selection, selectionKey } from "@/scene/layout";
 
 export type FloorSelection = "all" | number;
 
-export type HudBlock = "metrics" | "list" | "ribbon";
+export type HudBlock = "metrics" | "floors" | "list" | "ribbon";
 
 type UiStore = {
   selectedFloor: FloorSelection;
@@ -87,7 +87,7 @@ export const useUiStore = create<UiStore>((set, get) => ({
   taskId: null,
   directorOpen: false,
   focus: null,
-  collapsed: { metrics: false, list: false, ribbon: false },
+  collapsed: { metrics: false, floors: false, list: false, ribbon: false },
   animation: true,
   life: true,
   fps: DEFAULT_FPS,

@@ -1,9 +1,9 @@
 "use client";
 
-import { type ButtonHTMLAttributes, type ReactNode, type SelectHTMLAttributes, useState } from "react";
+import { type ButtonHTMLAttributes, type CSSProperties, type ReactNode, type SelectHTMLAttributes, useState } from "react";
 import { currentLang, formatters, useT } from "@/lib/i18n";
 
-/** Right panel width; the HUD keeps clear of it while it is open. */
+/** Right panel width; the HUD keeps clear of it on desktop while it is open. */
 export const PANEL_WIDTH = 420;
 
 export const card = "rounded-2xl border border-line bg-white/90 shadow-[0_12px_40px_-18px_rgba(20,22,31,0.45)] backdrop-blur";
@@ -167,10 +167,10 @@ export function PanelShell({ eyebrow, title, subtitle, onClose, children, testId
   return (
     <aside
       data-testid={testId}
-      className={`${card} pointer-events-auto absolute top-4 right-4 bottom-4 flex flex-col overflow-hidden`}
-      style={{ width: PANEL_WIDTH }}
+      className={`${card} pointer-events-auto absolute top-3 right-3 bottom-3 left-3 flex flex-col overflow-hidden md:top-4 md:right-4 md:bottom-4 md:left-auto md:w-[var(--panel-width)]`}
+      style={{ "--panel-width": `${PANEL_WIDTH}px` } as CSSProperties}
     >
-      <header className="flex items-start gap-3 border-b border-line px-5 pt-4 pb-3.5">
+      <header className="flex items-start gap-3 border-b border-line px-4 pt-3 pb-3 md:px-5 md:pt-4 md:pb-3.5">
         <div className="min-w-0 flex-1">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className="mt-1 text-lg leading-tight font-semibold tracking-tight text-ink">{title}</h2>
@@ -178,7 +178,7 @@ export function PanelShell({ eyebrow, title, subtitle, onClose, children, testId
         </div>
         <CloseButton onClick={onClose} />
       </header>
-      <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-5 py-4">{children}</div>
+      <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-3 md:gap-5 md:px-5 md:py-4">{children}</div>
     </aside>
   );
 }

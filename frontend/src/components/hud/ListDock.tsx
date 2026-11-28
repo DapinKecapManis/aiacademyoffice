@@ -108,9 +108,9 @@ export function ListDock() {
     <HudBlock
       id="list"
       title={t("list.title")}
-      className="max-h-[min(420px,calc(100dvh-140px))] w-[360px]"
+      className="max-h-[min(360px,45dvh)] w-full md:max-h-[min(420px,calc(100dvh-140px))] md:w-[360px]"
       extra={
-        <div role="tablist" className="flex gap-0.5 rounded-full bg-ink/5 p-0.5">
+        <div role="tablist" className="flex max-w-full gap-0.5 overflow-x-auto rounded-full bg-ink/5 p-0.5">
           {tabs.map((item) => (
             <button
               key={item.id}

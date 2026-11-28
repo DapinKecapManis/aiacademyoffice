@@ -64,8 +64,8 @@ function Team() {
   if (!rows.length) return <Empty>{t("director.nobodyYet")}</Empty>;
   const th = "px-4 py-2.5 font-medium";
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-white">
-      <table className="w-full text-sm" data-testid="team-table">
+    <div className="overflow-x-auto rounded-xl border border-line bg-white">
+      <table className="w-full min-w-[720px] text-sm" data-testid="team-table">
         <thead className="bg-paper/70 text-left text-xs text-ink/50">
           <tr>
             <th className={th}>{t("director.colAgent")}</th>
@@ -137,14 +137,14 @@ function Review() {
           <button
             type="button"
             onClick={() => go(agent.id, floor.number, task.id)}
-            className="flex w-full items-center gap-4 rounded-xl border border-line bg-white px-4 py-3 text-left transition hover:border-accent"
+            className="flex w-full items-start gap-3 rounded-xl border border-line bg-white px-3 py-3 text-left transition hover:border-accent md:items-center md:gap-4 md:px-4"
           >
             <span className="h-9 w-1 rounded-full" style={{ backgroundColor: TASK_STATUS_COLOR.needs_review }} />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-medium text-ink">{task.title}</span>
               <span className="text-xs text-ink/50">{t("director.reviewFloor", { title: agent.title, name: agent.name, floor: floor.number })}</span>
             </span>
-            <span className="text-xs text-ink/45">{formatDate(task.created_at)}</span>
+            <span className="hidden text-xs text-ink/45 sm:block">{formatDate(task.created_at)}</span>
           </button>
         </li>
       ))}
@@ -282,7 +282,7 @@ function DeliveryList() {
 function Deliveries() {
   const t = useT();
   return (
-    <div className="grid max-w-6xl grid-cols-[320px_1fr] gap-6">
+    <div className="grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-6">
       <DeliveryRequestForm />
       <div className="flex min-w-0 flex-col gap-3">
         <h3 className="text-sm font-semibold text-ink">{t("delivery.title")}</h3>
@@ -354,8 +354,8 @@ function FloorRow({ floor }: { floor: FloorState }) {
     floor.kind === "reception" ? t("director.reception") : floor.has_director_office ? t("director.directorOffice") : floor.agents.length ? t("director.hasAgents") : null;
   return (
     <li className="flex flex-col gap-2 rounded-xl border border-line bg-white px-4 py-3" data-floor={floor.number}>
-      <div className="flex items-center gap-4">
-        <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink font-mono text-sm font-semibold text-paper">{floor.number}</span>
+      <div className="flex flex-wrap items-start gap-3 md:flex-nowrap md:items-center md:gap-4">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink font-mono text-sm font-semibold text-paper">{floor.number}</span>
         <div className="min-w-0 flex-1">
           <div className="font-medium text-ink">{floor.name}</div>
           <div className="text-xs text-ink/50">
@@ -393,7 +393,7 @@ function Floors() {
   };
 
   return (
-    <div className="grid max-w-5xl grid-cols-[1fr_320px] gap-6">
+    <div className="grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_320px] md:gap-6">
       <ul className="flex flex-col gap-2" data-testid="floor-list">
         {[...floors].reverse().map((f) => (
           <FloorRow key={f.id} floor={f} />
@@ -446,19 +446,19 @@ function DirectorView() {
   const agents = allAgents(world);
 
   return (
-    <div className="absolute inset-0 z-30 bg-ink/15 p-4 backdrop-blur-[2px]" onClick={back}>
+    <div className="absolute inset-0 z-30 bg-ink/15 p-2 backdrop-blur-[2px] md:p-4" onClick={back}>
       <section
         data-testid="director-panel"
         className={`${card} flex h-full flex-col overflow-hidden bg-paper/97`}
         onClick={(e) => e.stopPropagation()}
         aria-label={t("director.eyebrow")}
       >
-        <header className="flex items-center gap-6 border-b border-line px-6 py-4">
-          <div>
+        <header className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3 md:gap-6 md:px-6 md:py-4">
+          <div className="min-w-0">
             <Eyebrow>{t("director.eyebrow")}</Eyebrow>
             <h2 className="mt-0.5 text-xl font-semibold tracking-tight text-ink">{t("director.title")}</h2>
           </div>
-          <nav className="flex gap-1 rounded-full border border-line bg-white p-1" role="tablist">
+          <nav className="order-3 flex w-full gap-1 overflow-x-auto rounded-full border border-line bg-white p-1 md:order-none md:w-auto" role="tablist">
             {TABS.map((item) => (
               <button
                 key={item.id}
@@ -466,7 +466,7 @@ function DirectorView() {
                 role="tab"
                 aria-selected={tab === item.id}
                 onClick={() => setTab(item.id)}
-                className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition ${tab === item.id ? "bg-ink text-paper" : "text-ink/65 hover:bg-ink/5"}`}
+                className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition ${tab === item.id ? "bg-ink text-paper" : "text-ink/65 hover:bg-ink/5"}`}
               >
                 {t(item.label)}
                 {item.id === "review" && reviewCount > 0 && <span className="rounded-full bg-[#8b6cf0] px-1.5 font-mono text-[10px] text-white">{reviewCount}</span>}
@@ -477,7 +477,7 @@ function DirectorView() {
           <div className="flex-1" />
           <CloseButton onClick={back} />
         </header>
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="flex-1 overflow-y-auto px-3 py-3 md:px-6 md:py-5">
           {tab === "deliveries" && <Deliveries />}
           {tab === "team" && (
             <div className="flex flex-col gap-3">

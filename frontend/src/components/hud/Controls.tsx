@@ -4,6 +4,7 @@ import { FPS_OPTIONS } from "@/lib/frameRate";
 import { useT } from "@/lib/i18n";
 import { type FloorSelection, useUiStore } from "@/store/useUiStore";
 import { useWorldStore } from "@/store/useWorldStore";
+import { HudBlock } from "./HudBlock";
 
 const pill =
   "rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -50,9 +51,10 @@ export function FloorControls() {
   ];
 
   return (
-    <div data-testid="floor-controls" className="pointer-events-auto flex w-fit items-center gap-2 rounded-full border border-line bg-white/90 p-1.5 shadow-[0_12px_40px_-18px_rgba(20,22,31,0.45)] backdrop-blur">
-        <span className="pl-2.5 pr-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/45">{t("hud.floor")}</span>
-        <div role="radiogroup" aria-label={t("hud.floorChoice")} className="flex gap-1">
+    <HudBlock id="floors" title={t("hud.floors")}>
+      <div data-testid="floor-controls" className="pointer-events-auto flex w-full flex-wrap items-center gap-2 px-2.5 pt-1 pb-2.5 md:w-fit">
+        <span className="pl-0.5 pr-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/45">{t("hud.floor")}</span>
+        <div role="radiogroup" aria-label={t("hud.floorChoice")} className="flex flex-wrap gap-1">
           {options.map((o) => {
             const active = o.value === selected;
             return (
@@ -69,7 +71,7 @@ export function FloorControls() {
             );
           })}
         </div>
-        <span className="mx-1 h-5 w-px bg-ink/10" />
+        <span className="mx-1 hidden h-5 w-px bg-ink/10 md:block" />
         <button
           type="button"
           onClick={requestHome}
@@ -103,18 +105,20 @@ export function FloorControls() {
           <span className={`h-2 w-2 rounded-full ${life && animation ? "bg-accent" : "bg-ink/25"}`} />
           {t("hud.life")}
         </button>
-        <span className="mx-1 h-5 w-px bg-ink/10" />
+        <span className="mx-1 hidden h-5 w-px bg-ink/10 md:block" />
         <FpsSwitch />
-    </div>
+      </div>
+    </HudBlock>
   );
 }
 
 export function PreviewBadge() {
+  const t = useT();
   const preview = useUiStore((s) => s.preview);
   if (!preview) return null;
   return (
     <div className="pointer-events-none rounded-full bg-accent px-3 py-1.5 font-mono text-[10px] font-semibold whitespace-nowrap uppercase tracking-[0.2em] text-white shadow">
-      Preview
+      {t("hud.preview")}
     </div>
   );
 }

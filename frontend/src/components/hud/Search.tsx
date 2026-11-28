@@ -73,7 +73,7 @@ export function Search() {
   const showList = open && query.trim().length > 0;
 
   return (
-    <div className="pointer-events-auto relative w-full max-w-[380px]">
+    <div className="pointer-events-auto relative w-full md:max-w-[380px]">
       <div className={`${card} flex items-center gap-2 px-3.5`}>
         <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-ink/40" fill="none" stroke="currentColor" strokeWidth="1.7">
           <circle cx="7" cy="7" r="4.5" />
@@ -106,7 +106,7 @@ export function Search() {
         />
       </div>
       {showList && (
-        <ul id="search-results" role="listbox" className={`${card} absolute inset-x-0 top-12 max-h-96 overflow-y-auto p-1.5`}>
+        <ul id="search-results" role="listbox" className={`${card} absolute inset-x-0 top-12 max-h-[min(24rem,55dvh)] overflow-y-auto p-1.5`}>
           {results.length === 0 && <li className="px-3 py-2 text-sm text-ink/45">{t("hud.nothingFound")}</li>}
           {results.map((r, i) => (
             <li key={r.key} role="option" aria-selected={i === active}>

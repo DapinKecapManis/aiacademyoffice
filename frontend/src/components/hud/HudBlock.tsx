@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { card } from "@/components/panels/ui";
 import { useT } from "@/lib/i18n";
 import { type HudBlock as BlockId, useUiStore } from "@/store/useUiStore";
@@ -11,7 +11,11 @@ export function HudBlock({ id, title, extra, children, className = "" }: { id: B
   const collapsed = useUiStore((s) => s.collapsed[id]);
   const toggle = useUiStore((s) => s.toggle);
   return (
-    <section data-testid={`hud-${id}`} className={`${card} pointer-events-auto flex min-h-0 flex-col overflow-hidden ${collapsed ? "w-fit" : ""} ${className}`}>
+    <section
+      data-testid={`hud-${id}`}
+      className={`${card} pointer-events-auto flex min-h-0 flex-col overflow-hidden ${className}`}
+      style={collapsed ? ({ width: "fit-content" } as CSSProperties) : undefined}
+    >
       <header className="flex items-center gap-2 px-3.5 py-2">
         <h2 className="font-mono text-[10px] tracking-[0.2em] whitespace-nowrap text-ink/50 uppercase">{title}</h2>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2">{!collapsed && extra}</div>
