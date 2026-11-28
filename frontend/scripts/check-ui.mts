@@ -124,10 +124,17 @@ await check("the HUD folds away and the panels fit an Android screen", () => {
   const panel = readFileSync(new URL("../src/components/panels/ui.tsx", import.meta.url), "utf8");
   const director = readFileSync(new URL("../src/components/panels/DirectorPanel.tsx", import.meta.url), "utf8");
   const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  const en = readFileSync(new URL("../src/lib/i18n/en.ts", import.meta.url), "utf8");
   assert.match(store, /HudBlock = "metrics" \| "floors"/);
+  assert.match(store, /collapsed: \{ metrics: true, floors: true, list: true, ribbon: true \}/);
   assert.match(controls, /<HudBlock id="floors"/);
   assert.match(hud, /md:flex-row/);
   assert.match(hud, /md:flex-col/);
+  assert.match(hud, /order-1 flex w-full min-w-0 justify-center md:order-none/);
+  assert.match(hud, /order-2 flex w-full min-w-0 flex-wrap items-center gap-2 md:order-none/);
+  assert.match(hud, /order-3 flex w-full min-w-0 flex-col gap-2 md:order-none/);
+  assert.match(hud, /hidden select-none px-1 md:block/);
+  assert.match(en, /brand: "Ai Academic Office"/);
   assert.match(panel, /md:w-\[var\(--panel-width\)\]/);
   assert.match(director, /overflow-x-auto/);
   assert.match(css, /scrollbar-width: none/);

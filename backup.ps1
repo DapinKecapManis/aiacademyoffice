@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Backs up the AI Office database to a folder outside the project and keeps the latest copies.
+  Backs up the Ai Academic Office database to a folder outside the project and keeps the latest copies.
 
 .DESCRIPTION
   Runs pg_dump (custom format) inside the database container, checks that pg_restore can read the file, and saves it

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Stops AI Office: the frontend, the backend and the project's containers, and unloads the model from GPU memory.
+  Stops Ai Academic Office: the frontend, the backend and the project's containers, and unloads the model from GPU memory.
 
 .DESCRIPTION
   Containers are stopped, not removed: the database keeps its data. Ollama and Docker Desktop are shared with other
@@ -134,5 +134,5 @@ if ($Problems.Count) {
     $Problems | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
     exit 1
 }
-Write-Host "`nAI Office is stopped.$(if (-not $All) { ' Ollama and Docker Desktop keep running (.\stop.ps1 -All quits them too).' })" -ForegroundColor Green
+Write-Host "`nAi Academic Office is stopped.$(if (-not $All) { ' Ollama and Docker Desktop keep running (.\stop.ps1 -All quits them too).' })" -ForegroundColor Green
 exit 0

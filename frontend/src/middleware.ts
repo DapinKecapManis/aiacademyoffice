@@ -24,7 +24,7 @@ export function middleware(request: NextRequest): NextResponse {
 function unauthorized(): NextResponse {
   return new NextResponse("Authentication required", {
     status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="AI Office", charset="UTF-8"', "Cache-Control": "no-store" },
+    headers: { "WWW-Authenticate": 'Basic realm="Ai Academic Office", charset="UTF-8"', "Cache-Control": "no-store" },
   });
 }
 

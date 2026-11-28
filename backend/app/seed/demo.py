@@ -32,7 +32,7 @@ PROFILE = {
         "Based in Leeds; hybrid in the North of England or fully remote. Available from January 2027. "
         "About 10 hours a week for applications and side projects."
     ),
-    "notes": "This profile is fictional and exists only for the AI Office demo.",
+    "notes": "This profile is fictional and exists only for the Ai Academic Office demo.",
 }
 
 

@@ -13,7 +13,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Office",
+  title: "Ai Academic Office",
   description: "Local 3D office of AI agents",
 };
 

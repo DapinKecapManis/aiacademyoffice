@@ -42,7 +42,7 @@ Security
 - **N1** The fetcher can reach the owner's own public IP (NAT hairpin), so a port-forwarded service would be readable. Only matters with port forwards; a `WEB_BLOCKED_HOSTS` list checked in `guard.resolve_public` would close it. The address allowlist (H1) already keeps the model from choosing such an address.
 - **L1 (rest)** The Next dev server now listens on 127.0.0.1 only, but its `/_next/*` cross-site check still only warns; `allowedDevOrigins: []` in `next.config.ts` would make it block.
 - **L7 (rest)** GitHub Actions are pinned by tag, not commit SHA; Python dependencies have no lock file with hashes (transitive versions float); the venv's `setuptools` 65.5 and Python 3.11.9 are old (install-time and `ipaddress` fixes in 3.11.10+).
-- **M2 / L1 (machine)** Windows Firewall has inbound rules for `node.exe` and Docker Desktop on the Public profile; with everything on loopback they are not needed by AI Office.
+- **M2 / L1 (machine)** Windows Firewall has inbound rules for `node.exe` and Docker Desktop on the Public profile; with everything on loopback they are not needed by Ai Academic Office.
 
 Load and resilience
 

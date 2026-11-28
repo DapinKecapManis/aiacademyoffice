@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Starts AI Office: Docker Desktop, the database and SearXNG containers, Ollama with the model, the backend and the frontend.
+  Starts Ai Academic Office: Docker Desktop, the database and SearXNG containers, Ollama with the model, the backend and the frontend.
 
 .DESCRIPTION
   Every service is checked before the next one starts; the script stops with a clear message when something does not
@@ -26,7 +26,7 @@ function Warn($text) { Write-Host "   !!  $text" -ForegroundColor Yellow }
 function Fail($text, $hint) {
     Write-Host "   FAILED  $text" -ForegroundColor Red
     if ($hint) { Write-Host "   $hint" -ForegroundColor Red }
-    Write-Host "`nAI Office did not start. Fix the problem above and run .\start.ps1 again (.\stop.ps1 stops what is already running)." -ForegroundColor Red
+    Write-Host "`nAi Academic Office did not start. Fix the problem above and run .\start.ps1 again (.\stop.ps1 stops what is already running)." -ForegroundColor Red
     exit 1
 }
 
@@ -225,7 +225,7 @@ if (Test-Port $FrontendPort) {
 $Status['Frontend'] = "$frontendUrl - page opens"
 
 # ---------- summary ----------
-Write-Host "`nAI Office is running:" -ForegroundColor Green
+Write-Host "`nAi Academic Office is running:" -ForegroundColor Green
 foreach ($k in $Status.Keys) { Write-Host ('  {0,-15} {1}' -f $k, $Status[$k]) }
 Write-Host "`nOpen $frontendUrl. Logs: logs\. Stop: .\stop.ps1"
 if ($Open) { Start-Process $frontendUrl }

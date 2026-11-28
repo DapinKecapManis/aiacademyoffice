@@ -79,5 +79,5 @@ Planned; each has an entry in [`backlog.md`](backlog.md) under "Audit leftovers"
 | N1 | Info | The page fetcher can reach the owner's own public IP address | Only matters if the owner forwards ports to this PC; the fetcher already opens only addresses from the task, search results or job APIs |
 
 Also accepted, outside the code: Windows Firewall inbound rules for Node.js and Docker Desktop that remain from earlier
-use (part of M2 and L1). With every service bound to the loopback, AI Office does not need them; removing them is a
+use (part of M2 and L1). With every service bound to the loopback, Ai Academic Office does not need them; removing them is a
 machine setting, not a change to this repository.

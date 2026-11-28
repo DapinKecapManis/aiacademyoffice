@@ -1,4 +1,4 @@
-# AI Office
+# Ai Academic Office
 
 Local app (localhost only, single user, no auth): a 3D office building where I am the director and the staff are AI agents. I give a task, an agent works through it in stages, I accept the result or send it back.
 

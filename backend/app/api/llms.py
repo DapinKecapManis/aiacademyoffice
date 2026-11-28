@@ -7,7 +7,7 @@ from fastapi.responses import PlainTextResponse
 
 router = APIRouter(tags=["docs"])
 
-INTRO = """# AI Office API
+INTRO = """# Ai Academic Office API
 
 Local 3D office where AI employees work on the director's tasks. JSON over HTTP, no authentication (local only).
 Live updates: `GET /api/v1/events` (Server-Sent Events: `agent`, `task`, `delivery`, `run`, `progress`).

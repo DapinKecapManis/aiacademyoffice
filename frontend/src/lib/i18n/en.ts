@@ -230,7 +230,7 @@ export const en = {
     notes: "Notes",
   },
   hud: {
-    brand: "AI Office",
+    brand: "Ai Academic Office",
     preview: "Preview",
     metrics: "Metrics",
     inOffice: "Agents in the office",

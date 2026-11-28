@@ -142,7 +142,7 @@ def docs_urls(api_docs: bool) -> dict[str, str | None]:
     return {"docs_url": "/docs", "redoc_url": "/redoc"} if api_docs else {"docs_url": None, "redoc_url": None}
 
 
-app = FastAPI(title="AI Office API", version="0.2.0", lifespan=lifespan, **docs_urls(get_settings().api_docs))
+app = FastAPI(title="Ai Academic Office API", version="0.2.0", lifespan=lifespan, **docs_urls(get_settings().api_docs))
 
 app.add_middleware(OriginGuard, allowed_origins=get_settings().cors_origins)
 app.add_middleware(

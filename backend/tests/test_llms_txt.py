@@ -6,7 +6,7 @@ async def test_llms_txt_documents_every_endpoint_from_the_live_schema(client: As
 
     assert res.status_code == 200 and res.headers["content-type"].startswith("text/plain")
     text = res.text
-    assert text.startswith("# AI Office API")
+    assert text.startswith("# Ai Academic Office API")
     paths = (await client.get("/openapi.json")).json()["paths"]
     for path, ops in paths.items():
         for method in ops:

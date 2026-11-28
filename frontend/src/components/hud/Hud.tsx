@@ -58,17 +58,17 @@ export function Hud() {
         className="pointer-events-none absolute top-3 left-3 right-3 flex flex-col gap-2 md:top-4 md:left-[var(--hud-left)] md:right-[var(--hud-right)] md:flex-row md:items-start md:gap-4"
         style={insets}
       >
-        <div className="flex w-full min-w-0 flex-col gap-2 md:w-[300px] md:shrink-0 md:gap-3">
-          <div className="select-none px-1">
+        <div className="order-3 flex w-full min-w-0 flex-col gap-2 md:order-none md:w-[300px] md:shrink-0 md:gap-3">
+          <div className="hidden select-none px-1 md:block">
             <h1 className="text-lg font-semibold tracking-tight text-ink">{t("hud.brand")}</h1>
           </div>
           <Metrics />
           <FloorControls />
         </div>
-        <div className="flex w-full min-w-0 justify-center md:flex-1">
+        <div className="order-1 flex w-full min-w-0 justify-center md:order-none md:flex-1">
           <Search />
         </div>
-        <div className="flex w-full min-w-0 flex-wrap items-center gap-2 md:w-auto md:shrink-0 md:flex-col md:items-end md:gap-3">
+        <div className="order-2 flex w-full min-w-0 flex-wrap items-center gap-2 md:order-none md:w-auto md:shrink-0 md:flex-col md:items-end md:gap-3">
           <div className="flex min-w-0 flex-wrap items-center gap-2 md:flex-nowrap">
             <PreviewBadge />
             <ApiStatus />

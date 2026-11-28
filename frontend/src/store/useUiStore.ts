@@ -87,7 +87,7 @@ export const useUiStore = create<UiStore>((set, get) => ({
   taskId: null,
   directorOpen: false,
   focus: null,
-  collapsed: { metrics: false, floors: false, list: false, ribbon: false },
+  collapsed: { metrics: true, floors: true, list: true, ribbon: true },
   animation: true,
   life: true,
   fps: DEFAULT_FPS,

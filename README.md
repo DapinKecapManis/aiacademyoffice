@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/screenshots/05-cover.png" alt="AI Office: a three-floor office building in cutaway where the staff are AI agents" width="900">
+<img src="docs/screenshots/05-cover.png" alt="Ai Academic Office: a three-floor office building in cutaway where the staff are AI agents" width="900">
 
-# AI Office
+# Ai Academic Office
 
 **A 3D office where local AI agents do real work: tasks run in stages on Ollama, with web research, a job-search tool and a review queue.**
 
