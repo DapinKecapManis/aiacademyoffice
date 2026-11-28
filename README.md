@@ -380,6 +380,12 @@ state and a Tavily key. Vercel Cron calls `/api/cron/tick` once a minute to adva
 permanent history and the in-memory fallback is for local development only. Full setup and limits:
 [`docs/vercel.md`](docs/vercel.md).
 
+## GitHub Pages
+
+A static project page is published from [`site/`](site/) by [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+It is a fallback link for the repository, not the interactive app: GitHub Pages cannot run Next.js API routes, Vercel
+Cron or the FastAPI service. The custom domain must have DNS pointing to the active deployment before it can work.
+
 ## Limitations
 
 - The local Windows stack is single-user and has no authentication. Do not expose that backend to a network. The

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Academic Office - a local-first academic office with AI agents, a Vercel deployment, and a static GitHub Pages project page.">
+  <title>AI Academic Office</title>
+  <style>
+    :root { color-scheme: light; --ink:#171922; --muted:#5f6470; --line:#e3e5ea; --accent:#ff7a59; --paper:#fbfbfc; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
+    .wrap { width:min(920px, calc(100% - 40px)); margin:0 auto; padding:64px 0 48px; }
+    .eyebrow { margin:0 0 12px; color:var(--accent); font:600 12px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(38px,7vw,68px); letter-spacing:-.045em; line-height:1; }
+    .lede { max-width:680px; margin:24px 0 0; color:var(--muted); font-size:clamp(17px,2.2vw,21px); }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+    a.button { display:inline-flex; align-items:center; gap:8px; padding:11px 16px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-weight:650; text-decoration:none; }
+    a.button:hover { border-color:var(--accent); }
+    a.button.primary { background:var(--ink); border-color:var(--ink); color:#fff; }
+    .notice { margin:40px 0; padding:20px 22px; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; background:#fff; }
+    .notice strong { display:block; margin-bottom:6px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .card { padding:22px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    .card h2 { margin:0 0 8px; font-size:18px; }
+    .card p { margin:0; color:var(--muted); }
+    .shot { margin-top:32px; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#fff; }
+    .shot img { display:block; width:100%; height:auto; }
+    footer { margin-top:40px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">Academic work, visibly organized</p>
+      <h1>AI Academic Office</h1>
+      <p class="lede">A single-user office where an AI director delegates academic work, specialists draft and review it, and finished deliveries are generated on download. The full application runs on Vercel; this page is the always-available GitHub Pages project page.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/DapinKecapManis/aiacademyoffice">Open repository</a>
+        <a class="button" href="https://github.com/DapinKecapManis/aiacademyoffice/blob/main/docs/vercel.md">Deployment guide</a>
+      </div>
+    </header>
+
+    <section class="notice">
+      <strong>About this URL</strong>
+      GitHub Pages serves static files only. It cannot run the Next.js API routes, cron jobs, or the FastAPI service, so the interactive app needs a Vercel deployment. The custom domain needs DNS pointing to the active deployment; until then this default GitHub Pages URL is the reliable link.
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>What it does</h2>
+        <p>CEO, academic manager and specialists work through plan, research, draft, humanizing, paraphrasing, language editing, formatting, citations and final review.</p>
+      </article>
+      <article class="card">
+        <h2>How it is deployed</h2>
+        <p>Root <code>vercel.json</code> defines a public Next.js frontend and a private FastAPI backend connected by a <code>BACKEND_URL</code> service binding.</p>
+      </article>
+      <article class="card">
+        <h2>What is temporary</h2>
+        <p>Redis REST holds one shared workspace with a TTL. Deliveries are generated as DOCX, PDF, TXT or Markdown on download and then expire.</p>
+      </article>
+    </section>
+
+    <section class="shot">
+      <img src="screenshots/01-hero.gif" alt="AI Academic Office overview">
+    </section>
+
+    <footer>Repository: DapinKecapManis/aiacademyoffice · Static project page deployed from <code>main</code>.</footer>
+  </main>
+</body>
+</html>

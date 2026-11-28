@@ -4,6 +4,10 @@ This repository is a Vercel **Services** project. The root `vercel.json` declare
 and `backend` (FastAPI). Set the Vercel project root directory to the repository root and select the Services framework
 preset, or run `vercel project update --framework services`.
 
+Pushing to GitHub does not create a Vercel deployment by itself. A Vercel project must first be connected to this
+repository and a production deployment must exist; only then can a domain be attached and DNS pointed at it. Until that
+is done, use the static [GitHub Pages project page](../README.md#github-pages) as the reliable link.
+
 ## Services and routing
 
 - `frontend` is the only public service. Every public path is routed to it by the catch-all rewrite in `vercel.json`.
