@@ -2,7 +2,8 @@
 
 This repository is a Vercel **Services** project. The root `vercel.json` declares two services: `frontend` (Next.js)
 and `backend` (FastAPI). Set the Vercel project root directory to the repository root and select the Services framework
-preset, or run `vercel project update --framework services`.
+preset in project settings, or run `vercel project update --framework services`. Do not put a top-level `framework` key
+in `vercel.json`; with `services` it is ambiguous and Vercel rejects the deployment.
 
 Pushing to GitHub does not create a Vercel deployment by itself. A Vercel project must first be connected to this
 repository and a production deployment must exist; only then can a domain be attached and DNS pointed at it. Until that
