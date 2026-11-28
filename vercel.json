@@ -29,6 +29,9 @@
         },
         "src/app/api/cron/tick/route.ts": {
           "maxDuration": 300
+        },
+        "src/app/api/tick/route.ts": {
+          "maxDuration": 300
         }
       }
     }
@@ -36,7 +39,7 @@
   "crons": [
     {
       "path": "/api/cron/tick",
-      "schedule": "* * * * *"
+      "schedule": "0 3 * * *"
     }
   ],
   "rewrites": [

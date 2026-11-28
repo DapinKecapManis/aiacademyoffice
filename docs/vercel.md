@@ -18,8 +18,10 @@ is done, use the static [GitHub Pages project page](../README.md#github-pages) a
   frontend API and cron.
 - Server-side code can call the private backend through `/api/backend/...`. This bridge allowlists `/health`,
   `/llms.txt` and `/api/v1/...` only, and adds no public route to the backend.
-- Vercel Cron calls `/api/cron/tick` once a minute with `Authorization: Bearer $CRON_SECRET`. This route is excluded
-  from Basic auth because it has its own bearer secret.
+- Vercel Hobby allows one cron run per day. `/api/cron/tick` runs at 03:00 UTC with
+  `Authorization: Bearer $CRON_SECRET` and is excluded from Basic auth because it has its own bearer secret.
+- While the page is open, `EventSync` calls `POST /api/tick` every 15 seconds when tasks or deliveries are active. That
+  route is protected by the same Basic auth as the rest of the site, so no secret is sent to the browser.
 - Each tick processes `STAGES_PER_TICK` stages, so a stage stays inside the function time limit.
 
 ## Runtime model
@@ -44,7 +46,7 @@ the right service matters.
 
 | Variable | Purpose |
 | --- | --- |
-| `APP_USER`, `APP_PASSCODE` | Basic auth for the whole site except the cron route. Set both before making the deployment public. |
+| `APP_USER`, `APP_PASSCODE` | Basic auth for the whole site except `/api/cron/tick`. The browser tick route uses Basic auth. Set both before making the deployment public. |
 | `CRON_SECRET` | Secret used by Vercel Cron for `/api/cron/tick`. |
 | `AI_API_KEY` | Key for the OpenAI-compatible model provider. Without it every stage fails with a clear message. |
 | `AI_BASE_URL` | OpenAI-compatible base URL. Defaults to `https://api.openai.com/v1`. |
@@ -88,7 +90,8 @@ later downloads remain possible until expiry.
 
 `middleware.ts` requires HTTP Basic auth when `APP_PASSCODE` is set. Requests without credentials get `401` with
 `WWW-Authenticate`. The browser stores credentials for the session; no user accounts are created. The cron route is
-the deliberate exception: it is protected by `CRON_SECRET` instead.
+the deliberate exception: it is protected by `CRON_SECRET` instead. `POST /api/tick` is not an exception; the browser
+uses its stored Basic credentials.
 
 Vercel Cron sends the configured secret as a bearer token. To call the endpoint by hand:
 
@@ -117,7 +120,7 @@ npm run build
 npm run dev
 ```
 
-Call `/api/cron/tick` with the configured bearer secret to advance stages.
+Call `/api/cron/tick` with the configured bearer secret, or `POST /api/tick` with Basic auth, to advance stages.
 
 ## Vercel limits and consequences
 
@@ -128,5 +131,6 @@ Call `/api/cron/tick` with the configured bearer secret to advance stages.
 - Serverless functions are stateless and can run in several instances. The in-memory store is single-instance only;
   use Redis REST for any real deployment.
 - SSE streams cannot stay open across serverless invocations; polling is used instead.
-- No background process survives between requests. Work advances only when Vercel Cron calls `/api/cron/tick`.
+- No background process survives between requests. Work advances while the page is open through `/api/tick`, with a
+  daily Vercel Cron fallback at `/api/cron/tick`.
 - This is a single-user office. Redis state carries one shared workspace, not per-user accounts or histories.

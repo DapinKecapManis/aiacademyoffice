@@ -375,10 +375,10 @@ code and parameters; the interface translates the code.
 The app deploys as a Vercel Services project from the repository root. The root `vercel.json` defines a public Next.js
 `frontend` service and a private FastAPI `backend` service reached through a `BACKEND_URL` binding. Select the Services
 framework preset, leave `NEXT_PUBLIC_API_URL` empty, configure Basic auth, an OpenAI-compatible provider, Redis REST
-state and a Tavily key. Vercel Cron calls `/api/cron/tick` once a minute to advance tasks; that route is protected by
-`CRON_SECRET`, not Basic auth. Downloads generate DOCX/PDF/TXT/Markdown from the temporary result. There is no
-permanent history and the in-memory fallback is for local development only. Full setup and limits:
-[`docs/vercel.md`](docs/vercel.md).
+state and a Tavily key. Hobby accounts get one daily cron at `/api/cron/tick`; while the page is open, the browser
+advances active work through `POST /api/tick` every 15 seconds under Basic auth. Downloads generate
+DOCX/PDF/TXT/Markdown from the temporary result. There is no permanent history and the in-memory fallback is for local
+development only. Full setup and limits: [`docs/vercel.md`](docs/vercel.md).
 
 ## GitHub Pages
 
