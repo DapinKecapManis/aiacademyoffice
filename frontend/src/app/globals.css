@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #2d323b;
+  --color-paper: #f6f3ee;
+  --color-sky: #eef0ee;
+  --color-accent: #ff7a59;
+  --color-signal-ok: #2fbf83;
+  --color-signal-down: #ff5d5d;
+  --color-line: #e4ded3;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-sky);
+  color: var(--color-ink);
+}
