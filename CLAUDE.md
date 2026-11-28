@@ -16,7 +16,7 @@ State lives in the database; the 3D scene only renders it. No business logic in 
 - Release v1 — demo mode, public README, CI, MIT licence — done
 - Job search tool — Adzuna + Reed APIs, hard eligibility filter, three modes of the job search agent, vacancy freshness — done
 - Stay in the office — agents stay until released, release / release-all, turning back on the way home — done
-- English interface — English by default, Russian second (EN | RU), backend messages as codes, `check:i18n` — done
+- English interface — English only, backend messages as codes, `check:i18n` — done
 - Database retry — the executor waits for Postgres at start and after a dropped connection — done
 - Audit fixes — security and resilience after the October 2026 audit (see the section below; the rest is in `docs/backlog.md`) — done
 8. Polish ← **current**
@@ -52,7 +52,7 @@ Floors: the reception and the director-office floor can't be deleted (409).
 - `backend/app/seed/` — idempotent seed (`python -m app.seed`), never overwrites existing rows and skips an agent whose desk is taken; `--demo` (`demo.py`) also fills an empty database (no profile data, no tasks — otherwise it refuses and changes nothing) with a fictional director and finished tasks (fake runs, no tokens), two tasks left queued
 - `backend/tests/` — pytest on a separate `ai_office_test` DB, recreated and migrated each run
 - `frontend/src/lib/api.ts` — API types (mirror backend schemas) + `api.*` calls; non-2xx → `ApiError`
-- `frontend/src/lib/i18n/` — interface language: `en.ts` (the shape) and `ru.ts` (`Shape<typeof en>`), `t(key, params)` with ICU-lite plurals, numbers and dates via `Intl` (en-GB / ru-RU); `useLangStore` remembers the choice in localStorage (`ai-office-lang`), English by default; HUD switch EN | RU
+- `frontend/src/lib/i18n/` — interface language: English only, `en.ts`, `t(key, params)` with ICU-lite plurals, numbers and dates via `Intl` (en-GB); no language switch
 - `frontend/src/lib/errors.ts` — `humanize()`: backend 409/422/404 details → text for the director in the chosen language
 - `frontend/src/lib/labels.ts` — colours of agent/task statuses and stages + their names, captions and backend codes through the dictionaries (`runError`, `stepDetail`); `lib/stages.ts` — stage ribbon mapping
 - `frontend/src/store/useWorldStore.ts` — polls `/api/v1/state` (15 s fallback, SSE refreshes it); only replaces `world` when the payload changed (`motion.server_time` ignored); keeps `clockOffset` = server clock − browser clock
@@ -68,7 +68,7 @@ Floors: the reception and the director-office floor can't be deleted (409).
 - `docs/screenshots/` — README images (`01-hero.gif` … `05-cover.png`, the same as in the HackerNoon article; the article's own folder `docs/article/` is not in git), taken on the demo profile only (never on real data); `social-preview.png` is the image for the repo's Settings → Social preview
 - `frontend/scripts/check-layout.mts` — `npm run check:layout`: parking/route/pick/walking-graph invariants of the pure layout, trip planner (exact duration, no overlaps, lift capacity, stability) + stage ribbon (no test runner)
 - `frontend/scripts/check-ui.mts` — `npm run check:ui`: images in Markdown become links, the CSP, the frame-rate limiter (no test runner)
-- `frontend/scripts/check-i18n.mts` — `npm run check:i18n`: fails on Cyrillic in `src/` or `scripts/` outside `lib/i18n/ru.ts`, on keys missing from either dictionary and on different `{placeholders}` of a key
+- `frontend/scripts/check-i18n.mts` — `npm run check:i18n`: fails on Cyrillic in `src/` or `scripts/` and on empty dictionary keys
 - `frontend/src/scene/palette.ts` — colours; one accent (`#ff7a59`) for director-related things
 - `frontend/src/components/scene/` — R3F scene from primitives (render only, reads stores); `motion/` moves trips in one `useFrame`
 - `frontend/src/components/hud/` — HUD overlay (`Hud` frame: metrics, floors, search, director button | stage ribbon, office list), Esc hotkey
@@ -187,6 +187,6 @@ Data
 - No auth, no extra libraries without a reason.
 - No sizes or coordinates in components: everything comes from `scene/layout/` (models included); components only render.
 - Moving things are pure functions of (trips, activity log, server time): never keep animation state in React or the DB.
-- No interface text in components: every string comes from `lib/i18n` (both dictionaries, same keys); backend messages the director sees go with a code and params. `npm run check:i18n` enforces it.
+- No interface text in components: every string comes from `lib/i18n`; backend messages the director sees go with a code and params. `npm run check:i18n` enforces it.
 - Python edits on Windows: always pass `encoding="utf-8"` (the default cp1252 corrupts non-ASCII).
 - Merge feature branches into `main` with a regular merge (no squash).

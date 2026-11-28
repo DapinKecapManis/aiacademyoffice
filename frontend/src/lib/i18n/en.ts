@@ -1,4 +1,4 @@
-/** English: the default language and the shape `ru.ts` must match. */
+/** English: the only interface language; every string the interface shows comes from here. */
 export const en = {
   common: {
     yes: "Yes",
@@ -13,7 +13,6 @@ export const en = {
     collapseBlock: "Collapse: {title}",
     expandBlock: "Expand: {title}",
     floorShort: "Floor {number}",
-    language: "Language",
     quoted: "“{text}”",
   },
   agentStatus: {

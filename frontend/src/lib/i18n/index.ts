@@ -1,19 +1,14 @@
 /**
- * Interface languages: English (default) and Russian. Every string the interface shows comes from `en.ts` /
- * `ru.ts`; `ru` is typed by the shape of `en`, so a missing or extra key does not compile (and
- * `npm run check:i18n` also compares placeholders). Strings use `{name}` and a small plural form:
- * `{count, plural, one {# task} other {# tasks}}` (Russian adds `few` and `many`). Numbers in parameters are
- * formatted for the language. The choice lives in the browser (`localStorage`), English until changed.
+ * Interface language: English. Every string the interface shows comes from `en.ts`. Strings use `{name}`
+ * and a small plural form: `{count, plural, one {# task} other {# tasks}}`. Numbers and dates are formatted
+ * as en-GB. `npm run check:i18n` keeps the sources free of Cyrillic and the keys non-empty.
  */
 import { useCallback } from "react";
 import { create } from "zustand";
 import { en } from "./en";
-import { ru } from "./ru";
 
-export type Lang = "en" | "ru";
-export const LANGS: Lang[] = ["en", "ru"];
-const LOCALE: Record<Lang, string> = { en: "en-GB", ru: "ru-RU" };
-const STORAGE_KEY = "ai-office-lang";
+export type Lang = "en";
+const LOCALE: Record<Lang, string> = { en: "en-GB" };
 
 type Leaves<T, P extends string = ""> = {
   [K in keyof T & string]: T[K] extends string ? `${P}${K}` : Leaves<T[K], `${P}${K}.`>;
@@ -24,7 +19,7 @@ export type Key = Leaves<typeof en>;
 export type Params = Record<string, string | number>;
 export type T = (key: Key, params?: Params) => string;
 
-const DICTS: Record<Lang, unknown> = { en, ru };
+const DICTS: Record<Lang, unknown> = { en };
 
 function lookup(dict: unknown, key: string): string | undefined {
   let node: unknown = dict;
@@ -64,36 +59,9 @@ export function tryTranslate(lang: Lang, key: string, params?: Params): string |
   return raw === undefined ? undefined : format(raw, params, lang);
 }
 
-function stored(): Lang | null {
-  try {
-    const value = window.localStorage.getItem(STORAGE_KEY);
-    return value === "en" || value === "ru" ? value : null;
-  } catch {
-    return null;
-  }
-}
+type LangState = { lang: Lang };
 
-type LangState = { lang: Lang; setLang: (lang: Lang) => void; restore: () => void };
-
-export const useLangStore = create<LangState>((set) => ({
-  lang: "en",
-  setLang: (lang) => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      /* private mode: the choice lasts for this page only */
-    }
-    document.documentElement.lang = lang;
-    set({ lang });
-  },
-  restore: () => {
-    const lang = stored();
-    if (lang) {
-      document.documentElement.lang = lang;
-      set({ lang });
-    }
-  },
-}));
+export const useLangStore = create<LangState>(() => ({ lang: "en" }));
 
 /** The translate function for the current language; components using it re-render when the language changes. */
 export function useT(): T {

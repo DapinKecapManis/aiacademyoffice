@@ -11,7 +11,7 @@ import { allAgents, findAgent } from "@/lib/world";
 import { useTasksStore } from "@/store/useTasksStore";
 import { useUiStore } from "@/store/useUiStore";
 import { useWorldStore } from "@/store/useWorldStore";
-import { Button, CloseButton, ConfirmButton, Empty, ErrorNote, Eyebrow, Field, Pill, card, formatDate, inputCls } from "./ui";
+import { Button, CloseButton, ConfirmButton, Empty, ErrorNote, Eyebrow, Field, Pill, Select, card, formatDate, inputCls } from "./ui";
 
 type Tab = "team" | "review" | "deliveries" | "profile" | "floors";
 
@@ -194,13 +194,13 @@ function DeliveryRequestForm() {
         <textarea className={`${inputCls} resize-y`} name="delivery-description" rows={4} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={4000} />
       </Field>
       <Field label={t("delivery.mode")}>
-        <select className={inputCls} name="delivery-mode" value={mode} onChange={(e) => setMode(e.target.value as TaskMode)}>
+        <Select name="delivery-mode" value={mode} onChange={(e) => setMode(e.target.value as TaskMode)}>
           {DELIVERY_MODES.map((item) => (
             <option key={item} value={item}>
               {t(`taskMode.${item}`)}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
       <Field label={t("delivery.terms")} hint={t("delivery.termsHint")}>
         <input className={inputCls} name="delivery-terms" value={terms} onChange={(e) => setTerms(e.target.value)} maxLength={1000} />

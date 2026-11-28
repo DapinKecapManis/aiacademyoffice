@@ -31,8 +31,8 @@ UI that makes the system's state obvious at a glance.
 
 *Agents drive in, park, go up to their desks and start work; two results arrive for review. Demo mode, sped up 13x.*
 
-All images use the fictional demo profile (`python -m app.seed --demo`). The interface is in English by default
-(Russian is one click away: EN | RU in the HUD); agents write in English unless a task asks otherwise.
+All images use the fictional demo profile (`python -m app.seed --demo`). The interface is in English;
+agents write in English unless a task asks otherwise.
 
 ## What it does
 
@@ -67,8 +67,8 @@ All images use the fictional demo profile (`python -m app.seed --demo`). The int
   freshness check, as described above.
 - **Agents stay in the office** after their work instead of going home after every task: Send home, Release all, and
   turning back to the desk when a task comes while they are leaving.
-- **English interface** by default, Russian as the second language. The backend sends codes and parameters, the
-  interface translates them, and `check:i18n` keeps the two dictionaries in step.
+- **English interface.** The backend sends codes and parameters, the interface translates them, and
+  `check:i18n` keeps the source free of Cyrillic.
 - **Security and load audit, with fixes.** An independent review of the app as it runs on one PC (summary of all 33
   findings and their status: [`docs/security-audit.md`](docs/security-audit.md)); the fixes are listed
   under [Security](#local-only-and-untrusted-text) and [Performance](#performance), the rest is in
@@ -276,6 +276,20 @@ LLM_RESERVE_TOKENS=3072
 `ollama pull qwen3:8b` first. Expect weaker drafts and less reliable research than with the 27B model. A single agent
 can use a different model: Edit in its panel → Model. How the default was chosen: `docs/model-benchmark.json`.
 
+**Ollama-compatible router.** The backend only needs an Ollama-style `/api/chat` and `/api/version`, so a local
+[FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) instance can serve the agents instead of Ollama. In FreeLLMAPI,
+set Agent compatibility → Ollama emulation to `open-loopback`, then in `backend/.env` set:
+
+```env
+EXECUTOR_WORKER=llm
+OLLAMA_URL=http://127.0.0.1:3001
+OLLAMA_MODEL=auto
+```
+
+The Vercel document workflow uses FreeLLMAPI's OpenAI-compatible surface instead: set `AI_BASE_URL` to
+`http://127.0.0.1:3001/v1`, `AI_MODELS=auto` and `AI_API_KEY` to the router's unified key in `frontend/.env`. Do not
+change `CORS_ORIGINS` or `ALLOWED_HOSTS` for this.
+
 **Web search.** Set `SEARXNG_SECRET` in the root `.env` (any long random string) and run `docker compose up -d`, which
 also starts SearXNG on `127.0.0.1:8888`. Agents with Internet access then search and read pages during the
 research stage.
@@ -365,8 +379,8 @@ cd frontend; npm run lint; npx tsc --noEmit; npm run check:layout; npm run check
 CI (GitHub Actions) runs the same: pytest against a PostgreSQL service (plus migrations and the demo seed), ESLint,
 the layout checks, the translation check, the interface checks and a production build (which also type-checks).
 
-`check:i18n` fails when Cyrillic appears in the frontend sources outside the Russian dictionary, or when the English
-and Russian dictionaries differ in keys or placeholders. `check:ui` covers images in Markdown (shown as links), the
+`check:i18n` fails when Cyrillic appears in the frontend sources or when a dictionary key has no text.
+`check:ui` covers images in Markdown (shown as links), the
 Content-Security-Policy and the frame-rate limiter. The backend sends messages the director sees in English with a
 code and parameters; the interface translates the code.
 
@@ -390,9 +404,9 @@ Cron or the FastAPI service. The custom domain must have DNS pointing to the act
 
 - The local Windows stack is single-user and has no authentication. Do not expose that backend to a network. The
   Vercel deployment is protected by Basic auth when `APP_PASSCODE` is set.
-- Desktop only. Interface in English and Russian; agents' results are in the language the task asks for.
-- Only Ollama is wired up as a provider; the data model already has a field for others. Without a GPU only the fake
-  executor is practical.
+- Desktop only. Interface in English; agents' results are in the language the task asks for.
+- The local executor uses an Ollama-compatible endpoint (Ollama itself or FreeLLMAPI's Ollama emulation); the Vercel
+  document workflow uses an OpenAI-compatible endpoint. The data model already has a field for other providers.
 - `start.ps1`, `stop.ps1` and `backup.ps1` are for Windows; on macOS/Linux start the services by hand as in the quick
   start.
 - Adzuna gives no closing date and its advert pages refuse automated requests, so Adzuna vacancies are marked as not

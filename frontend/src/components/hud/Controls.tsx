@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
 import { FPS_OPTIONS } from "@/lib/frameRate";
-import { LANGS, useLangStore, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import { type FloorSelection, useUiStore } from "@/store/useUiStore";
 import { useWorldStore } from "@/store/useWorldStore";
 
@@ -27,31 +26,6 @@ function FpsSwitch() {
           className={`rounded-full px-2 py-1 font-mono text-[10px] font-semibold transition ${fps === value ? "bg-white text-ink shadow-sm" : "text-ink/45 hover:text-ink"}`}
         >
           {value}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-/** EN | RU: the interface language, remembered in the browser (English until changed). */
-function LanguageSwitch() {
-  const t = useT();
-  const lang = useLangStore((s) => s.lang);
-  const setLang = useLangStore((s) => s.setLang);
-  const restore = useLangStore((s) => s.restore);
-  useEffect(() => restore(), [restore]);
-  return (
-    <div role="radiogroup" aria-label={t("common.language")} title={t("common.language")} className="flex gap-0.5 rounded-full bg-ink/5 p-0.5" data-testid="language-switch">
-      {LANGS.map((l) => (
-        <button
-          key={l}
-          type="button"
-          role="radio"
-          aria-checked={lang === l}
-          onClick={() => setLang(l)}
-          className={`rounded-full px-2 py-1 font-mono text-[10px] font-semibold tracking-wider uppercase transition ${lang === l ? "bg-white text-ink shadow-sm" : "text-ink/45 hover:text-ink"}`}
-        >
-          {l}
         </button>
       ))}
     </div>
@@ -131,7 +105,6 @@ export function FloorControls() {
         </button>
         <span className="mx-1 h-5 w-px bg-ink/10" />
         <FpsSwitch />
-        <LanguageSwitch />
     </div>
   );
 }

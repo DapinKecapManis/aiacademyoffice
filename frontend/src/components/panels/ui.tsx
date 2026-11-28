@@ -1,6 +1,6 @@
 "use client";
 
-import { type ButtonHTMLAttributes, type ReactNode, useState } from "react";
+import { type ButtonHTMLAttributes, type ReactNode, type SelectHTMLAttributes, useState } from "react";
 import { currentLang, formatters, useT } from "@/lib/i18n";
 
 /** Right panel width; the HUD keeps clear of it while it is open. */
@@ -88,6 +88,27 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
       {children}
       {hint && <span className="text-[11px] text-ink/40">{hint}</span>}
     </label>
+  );
+}
+
+/** A native select with the panel's visual language: no default chrome, one accent on focus, a quiet chevron. */
+export function Select({ children, className = "", ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <span className="relative block">
+      <select {...rest} className={`${inputCls} cursor-pointer appearance-none pr-9 hover:border-ink/30 ${className}`}>
+        {children}
+      </select>
+      <svg
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 text-ink/45"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      >
+        <path d="m4 6.5 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
   );
 }
 

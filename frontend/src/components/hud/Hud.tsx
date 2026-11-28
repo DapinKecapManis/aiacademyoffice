@@ -51,7 +51,6 @@ export function Hud() {
       <div className="pointer-events-none absolute top-4 flex items-start gap-4" style={inset}>
         <div className="flex w-[300px] shrink-0 flex-col gap-3">
           <div className="select-none">
-            <p className="font-mono text-[10px] tracking-[0.25em] text-ink/45 uppercase">Local HQ</p>
             <h1 className="text-lg font-semibold tracking-tight text-ink">AI Office</h1>
           </div>
           <Metrics />

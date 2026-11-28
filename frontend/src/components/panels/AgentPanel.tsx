@@ -10,7 +10,7 @@ import type { LocatedAgent } from "@/lib/world";
 import { useTasksStore } from "@/store/useTasksStore";
 import { useUiStore } from "@/store/useUiStore";
 import { TaskRow } from "./TaskRow";
-import { Button, ConfirmButton, Empty, ErrorNote, Field, PanelShell, Pill, Section, inputCls } from "./ui";
+import { Button, ConfirmButton, Empty, ErrorNote, Field, PanelShell, Pill, Section, Select, inputCls } from "./ui";
 
 const FINISHED = new Set(["done", "failed", "cancelled"]);
 
@@ -41,11 +41,11 @@ function NewTaskForm({ agentId }: { agentId: number }) {
         name="description"
       />
       <Field label={t("task.mode")}>
-        <select className={inputCls} value={mode} onChange={(e) => setMode(e.target.value as TaskMode)} name="mode">
+        <Select value={mode} onChange={(e) => setMode(e.target.value as TaskMode)} name="mode">
           <option value="create_from_scratch">{t("taskMode.create_from_scratch")}</option>
           <option value="create_from_materials">{t("taskMode.create_from_materials")}</option>
           <option value="improve_document">{t("taskMode.improve_document")}</option>
-        </select>
+        </Select>
       </Field>
       <ErrorNote text={error} />
       <div className="flex justify-end">
