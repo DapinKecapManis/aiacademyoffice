@@ -123,12 +123,15 @@ await check("the HUD folds away and the panels fit an Android screen", () => {
   const hud = readFileSync(new URL("../src/components/hud/Hud.tsx", import.meta.url), "utf8");
   const panel = readFileSync(new URL("../src/components/panels/ui.tsx", import.meta.url), "utf8");
   const director = readFileSync(new URL("../src/components/panels/DirectorPanel.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
   assert.match(store, /HudBlock = "metrics" \| "floors"/);
   assert.match(controls, /<HudBlock id="floors"/);
   assert.match(hud, /md:flex-row/);
   assert.match(hud, /md:flex-col/);
   assert.match(panel, /md:w-\[var\(--panel-width\)\]/);
   assert.match(director, /overflow-x-auto/);
+  assert.match(css, /scrollbar-width: none/);
+  assert.match(css, /::-webkit-scrollbar \{\s*display: none/);
 });
 
 console.log(`ok  ${checks} interface checks`);
