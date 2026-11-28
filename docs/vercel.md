@@ -1,9 +1,22 @@
 # Vercel deployment
 
-The Vercel deployment runs the whole app from `frontend/` as a Next.js application. It does not need the Python
-backend, Docker, PostgreSQL, Ollama, SearXNG or a local GPU.
+This repository is a Vercel **Services** project. The root `vercel.json` declares two services: `frontend` (Next.js)
+and `backend` (FastAPI). Set the Vercel project root directory to the repository root and select the Services framework
+preset, or run `vercel project update --framework services`.
 
-Set the Vercel project root directory to `frontend`. Build command: `npm run build`. Output directory: `.next`.
+## Services and routing
+
+- `frontend` is the only public service. Every public path is routed to it by the catch-all rewrite in `vercel.json`.
+- `backend` is private. It has no public rewrite and is reached only through the `BACKEND_URL` service binding on
+  `frontend`. Do not set `BACKEND_URL` manually; Vercel injects it at runtime.
+- The browser keeps calling same-origin `/api/v1...`, `/api/health` and `/api/cron/tick`. The academic workflow still
+  lives in Next.js Route Handlers, so there is no `/api/(.*)` rewrite to the Python backend. That path would shadow the
+  frontend API and cron.
+- Server-side code can call the private backend through `/api/backend/...`. This bridge allowlists `/health`,
+  `/llms.txt` and `/api/v1/...` only, and adds no public route to the backend.
+- Vercel Cron calls `/api/cron/tick` once a minute with `Authorization: Bearer $CRON_SECRET`. This route is excluded
+  from Basic auth because it has its own bearer secret.
+- Each tick processes `STAGES_PER_TICK` stages, so a stage stays inside the function time limit.
 
 ## Runtime model
 
@@ -11,26 +24,30 @@ Set the Vercel project root directory to `frontend`. Build command: `npm run bui
 - API Route Handlers live under `frontend/src/app/api`.
 - State is one JSON document in Redis REST with a TTL. If `STATE_STORE_URL` and `STATE_STORE_TOKEN` are unset, the app
   uses an in-memory store for local development only. The in-memory store is not shared between serverless instances.
-- Vercel Cron calls `/api/cron/tick` once a minute with `Authorization: Bearer $CRON_SECRET`. Each tick processes
-  `STAGES_PER_TICK` stages, so a stage stays inside the function time limit.
+- `/api/health` reports the Redis state store and, when bound, the private backend. With no binding it reports
+  `backend: "not_bound"` and remains healthy as long as the frontend state store works.
 - The browser does not use SSE. `EventSync` polls `/api/v1/state`, `/api/v1/tasks` and `/api/v1/deliveries` every
   five seconds and refreshes the stores.
 - Work is temporary. A delivery exists until its TTL expires or is downloaded; after that the result is not retained.
   There is no permanent task history.
 
-## Required environment variables
+## Environment variables
 
-Set these in the Vercel project (or in `frontend/.env.local` for local development):
+Set these as **Project Settings → Environment Variables** (or in `frontend/.env.local` for local work). Routing them to
+the right service matters.
+
+### Frontend service
 
 | Variable | Purpose |
 | --- | --- |
-| `APP_USER`, `APP_PASSCODE` | Basic auth for the whole site. Set both before making the deployment public. |
+| `APP_USER`, `APP_PASSCODE` | Basic auth for the whole site except the cron route. Set both before making the deployment public. |
 | `CRON_SECRET` | Secret used by Vercel Cron for `/api/cron/tick`. |
 | `AI_API_KEY` | Key for the OpenAI-compatible model provider. Without it every stage fails with a clear message. |
 | `AI_BASE_URL` | OpenAI-compatible base URL. Defaults to `https://api.openai.com/v1`. |
 | `AI_MODELS` | Comma-separated model fallback list. Defaults to `gpt-4o-mini,gpt-4o`. |
 | `STATE_STORE_URL`, `STATE_STORE_TOKEN` | Redis REST endpoint and token. Without them state is only in memory. |
 | `TAVILY_API_KEY` | Web search key. Without it research stages report that sources were not checked. |
+| `BACKEND_URL` | Injected by the Services binding. Do not set it manually. |
 
 Optional tuning: `STATE_STORE_KEY`, `STATE_TTL_SECONDS`, `DELIVERY_TTL_SECONDS`, `DELIVERY_MAX_UPLOAD_BYTES`,
 `AI_TEMPERATURE`, `AI_MAX_TOKENS`, `AI_TIMEOUT_SECONDS`, `AI_MODEL_COOLDOWN_SECONDS`, `AI_MAX_PROMPT_CHARS`,
@@ -41,6 +58,18 @@ Optional tuning: `STATE_STORE_KEY`, `STATE_TTL_SECONDS`, `DELIVERY_TTL_SECONDS`,
 Redis REST must support `POST /get/:key` returning `{ "result": string | null }` and
 `POST /set/:key/:base64url?EX=<seconds>`. The state document is base64url-encoded, so no special JSON value handling
 is required. URL-encode the key.
+
+### Backend service
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Async PostgreSQL connection for the FastAPI service. |
+| `ALLOWED_HOSTS` | Host headers accepted by the private service. Use the internal host supplied by Vercel Services. |
+| `CORS_ORIGINS` | Origins allowed to send state-changing requests. Internal calls use no `Origin`. |
+
+The Python service is not the source of truth for the Vercel workflow. It is kept available for the local stack, the
+API bridge and future migration of endpoints. Connect a database for each environment and run `alembic upgrade head`
+from the backend service before using database-backed endpoints.
 
 ## Deliveries
 
@@ -54,13 +83,37 @@ later downloads remain possible until expiry.
 ## Auth and cron
 
 `middleware.ts` requires HTTP Basic auth when `APP_PASSCODE` is set. Requests without credentials get `401` with
-`WWW-Authenticate`. The browser stores credentials for the session; no user accounts are created.
+`WWW-Authenticate`. The browser stores credentials for the session; no user accounts are created. The cron route is
+the deliberate exception: it is protected by `CRON_SECRET` instead.
 
 Vercel Cron sends the configured secret as a bearer token. To call the endpoint by hand:
 
 ```powershell
 curl -H "Authorization: Bearer $env:CRON_SECRET" https://<deployment>/api/cron/tick
 ```
+
+## Local checks
+
+Install the Vercel CLI and run services together from the repository root:
+
+```powershell
+npx vercel dev -L
+```
+
+For frontend-only work, use `frontend/.env.local` and:
+
+```powershell
+cd frontend
+npm ci
+npm run lint
+npm run check:layout
+npm run check:i18n
+npm run check:ui
+npm run build
+npm run dev
+```
+
+Call `/api/cron/tick` with the configured bearer secret to advance stages.
 
 ## Vercel limits and consequences
 
@@ -73,18 +126,3 @@ curl -H "Authorization: Bearer $env:CRON_SECRET" https://<deployment>/api/cron/t
 - SSE streams cannot stay open across serverless invocations; polling is used instead.
 - No background process survives between requests. Work advances only when Vercel Cron calls `/api/cron/tick`.
 - This is a single-user office. Redis state carries one shared workspace, not per-user accounts or histories.
-
-## Local checks
-
-```powershell
-cd frontend
-npm ci
-npm run lint
-npm run check:layout
-npm run check:i18n
-npm run check:ui
-npm run build
-```
-
-For local runtime testing, create `frontend/.env.local` from `.env.example`, then run `npm run dev` and call
-`/api/cron/tick` with the configured bearer secret to advance stages.

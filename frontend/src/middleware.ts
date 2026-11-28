@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 export function middleware(request: NextRequest): NextResponse {
+  if (request.nextUrl.pathname === "/api/cron/tick") return NextResponse.next();
   const user = process.env.APP_USER ?? "director";
   const passcode = process.env.APP_PASSCODE;
   if (!passcode) return NextResponse.next();
