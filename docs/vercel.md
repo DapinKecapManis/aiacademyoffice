@@ -90,9 +90,10 @@ later downloads remain possible until expiry.
 ## Auth and cron
 
 `middleware.ts` requires HTTP Basic auth when `APP_PASSCODE` is set. Requests without credentials get `401` with
-`WWW-Authenticate`. The browser stores credentials for the session; no user accounts are created. The cron route is
-the deliberate exception: it is protected by `CRON_SECRET` instead. `POST /api/tick` is not an exception; the browser
-uses its stored Basic credentials.
+`WWW-Authenticate`. The browser stores credentials for the session; no user accounts are created. The middleware uses
+the Node.js runtime because Vercel Services rejects Edge Function output. The cron route is the deliberate exception:
+it is protected by `CRON_SECRET` instead. `POST /api/tick` is not an exception; the browser uses its stored Basic
+credentials.
 
 Vercel Cron sends the configured secret as a bearer token. To call the endpoint by hand:
 
